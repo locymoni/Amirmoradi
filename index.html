@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#eafff1">
+<meta name="theme-color" content="#e5f7ff">
 <title>GURZIVAN PAY</title>
 <style>
 :root{--g:#087fb5;--g2:#35b9ef;--dark:#073b62;--mint:#e8f7ff;--ink:#123c56;--muted:#587b91;--glass:rgba(255,255,255,.82);--line:rgba(28,139,190,.2);--shadow:0 18px 45px rgba(12,104,158,.17)}
@@ -176,11 +176,68 @@ body.dark .glass,body.dark .tile,body.dark .support{background:linear-gradient(1
 body.dark .field input,body.dark .field select,body.dark .field textarea{background:#0a2b45;color:#eaf8ff;border-color:#1e5578}
 body.dark .btn.secondary{background:linear-gradient(145deg,#144262,#0b2e48);color:#8fdcff;border-color:#2a6a94}
 body.dark .guide{background:linear-gradient(100deg,#123d59,#0b2b40);color:#a8e6ff;border-color:#1e5578}
+
+/* Animated home banner carousel */
+.gp-slider{position:relative;margin:0 0 16px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#063b62,#0a8dbb);box-shadow:0 16px 34px rgba(7,75,112,.2);height:clamp(150px,42vw,220px);touch-action:pan-y}
+.gp-slide{position:absolute;inset:0;opacity:0;transform:translateX(9%) scale(.97);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.75,.25,1);pointer-events:none}
+.gp-slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+.gp-slide img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:linear-gradient(135deg,#e9faff,#c9edff);padding:5px}
+.gp-slide-fallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px;background:radial-gradient(circle at 80% 15%,#64d8ff66,transparent 32%),linear-gradient(130deg,#063b62,#087fb5 55%,#26b8ed)}
+.gp-slide-fallback strong{font-size:clamp(20px,5vw,29px);display:block;margin-bottom:8px}
+.gp-slider-dots{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3}
+.gp-slider-dots button{width:7px;height:7px;padding:0;border-radius:9px;background:#ffffff88;transition:.25s}
+.gp-slider-dots button.active{width:22px;background:#fff}
+.gp-slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:32px;height:38px;border-radius:12px;background:#002e4055;color:white;font-size:20px;backdrop-filter:blur(8px)}
+.gp-slide-prev{right:8px}.gp-slide-next{left:8px}
+.tile-icon img{object-fit:contain}
+
 @media print{body *{visibility:hidden!important}.gp-receipt,.gp-receipt *{visibility:visible!important}.gp-receipt{position:absolute!important;inset:0!important;width:100%!important;border:0!important;box-shadow:none!important;background:white!important}.gp-receipt-actions{display:none!important}}
 
 /* Admin receipt preview: elevated 3D presentation */
 .admin-receipt-preview{display:block;width:100%;max-width:440px;margin:14px auto;padding:8px;border-radius:26px;background:linear-gradient(145deg,#ffffff,#dcebf4);box-shadow:12px 14px 28px rgba(13,62,91,.22),-7px -7px 18px rgba(255,255,255,.95),inset 1px 1px 2px #fff;transform:perspective(900px) rotateX(1deg);}
 .admin-receipt-preview .imgpreview{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:19px;background:#fff;box-shadow:0 8px 20px rgba(10,45,70,.2);border:1px solid rgba(120,184,216,.55);}
+
+
+/* Premium animated fintech visual system */
+:root{--g:#087fae;--g2:#27c5e8;--dark:#073b62;--mint:#eafaff;--ink:#103a52;--muted:#64869a;--glass:rgba(255,255,255,.76);--line:rgba(30,165,205,.24);--shadow:0 18px 48px rgba(7,105,150,.16)}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.98),transparent 31%),radial-gradient(ellipse at 92% 22%,rgba(95,216,255,.46),transparent 34%),radial-gradient(ellipse at 8% 78%,rgba(64,190,222,.18),transparent 34%),linear-gradient(145deg,#e9fbff 0%,#c9effb 42%,#f6fdff 76%,#d8f5ff 100%);background-attachment:fixed}
+body:after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;background:radial-gradient(circle at 25% 30%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 72% 66%,#ffffffa8 0 2px,transparent 3px);background-size:110px 110px,145px 145px;animation:gpAmbientDrift 28s linear infinite}
+@keyframes gpAmbientDrift{to{transform:translate3d(45px,-35px,0) rotate(8deg)}}
+.app{isolation:isolate}
+header{background:rgba(244,252,255,.82);box-shadow:0 8px 30px rgba(13,112,150,.08)}
+.glass,.tile,.hero,.bankcard,.card3d,.recent-trigger,.support{animation:gpRiseIn .55s both}
+@keyframes gpRiseIn{from{opacity:.55;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.tile{min-height:142px;padding:17px 15px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(217,246,255,.78));box-shadow:9px 12px 25px rgba(33,133,171,.13),-7px -7px 20px rgba(255,255,255,.92),inset 1px 1px 0 #fff;position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,#fff8 48%,transparent 67%);transform:translateX(-130%);animation:gpTileShine 7s ease-in-out infinite;pointer-events:none}
+@keyframes gpTileShine{0%,65%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.tile:active{transform:translateY(3px) scale(.975);box-shadow:inset 4px 5px 12px #8fc7df66}
+.tile-icon{width:66px;height:66px;border-radius:21px;font-size:34px;box-shadow:0 8px 18px rgba(0,119,174,.24),inset 0 1px 0 #ffffffa8;animation:gpIconFloat 4s ease-in-out infinite}
+@keyframes gpIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tile-icon img{padding:5px;border-radius:18px}
+.tile b{font-size:14px}.tile small{font-size:11px}
+.gp-slider{height:clamp(178px,49vw,245px);border:2px solid rgba(255,255,255,.94);box-shadow:0 18px 38px rgba(5,99,145,.2),0 0 0 5px rgba(75,196,230,.08);background:linear-gradient(135deg,#dff8ff,#bcecff)}
+.gp-slide{transform:translateX(13%) scale(.985)}.gp-slide.active{transform:translateX(0) scale(1)}
+.gp-slide img{filter:drop-shadow(0 8px 14px rgba(5,74,106,.13))}
+nav{background:rgba(236,250,255,.88);box-shadow:0 -12px 35px rgba(9,104,146,.13);border-top:1px solid #fff9}
+nav button{font-size:11px;min-width:68px;padding:8px 10px}
+nav button span{font-size:31px;width:42px;height:38px;display:grid;place-items:center}
+nav button span img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 3px 5px #167ba533)}
+nav button.active{border-radius:18px;background:linear-gradient(145deg,#fff,#d9f4ff);box-shadow:0 8px 20px #6bbbd344,inset 0 1px 0 white}
+.page.active{animation:gpPageIn .32s ease both}@keyframes gpPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{transition:transform .2s,filter .2s;box-shadow:0 9px 20px rgba(8,127,181,.22)}.btn:active{transform:scale(.97);filter:brightness(.96)}
+
+
+/* Signature 3D identity and premium login */
+.loginbox{position:relative;overflow:hidden;padding:22px 18px 20px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(221,246,255,.82));box-shadow:14px 18px 42px rgba(5,91,135,.17),-8px -8px 24px #fff,inset 1px 1px 0 #fff}
+.login-hero3d{height:190px;position:relative;display:grid;place-items:center;margin:-8px -4px 14px;perspective:900px;overflow:hidden;border-radius:24px;background:radial-gradient(circle at 50% 48%,#ffffff 0,#d7f5ff 42%,#9ddff5 100%)}
+.login-hero3d.compact{height:150px}
+.login-floating-card{position:relative;z-index:2;width:78%;height:132px;border-radius:19px;padding:13px 16px;color:white;background:linear-gradient(125deg,#073b62,#087fb5 50%,#42c9ed);border:1px solid #ffffffa8;box-shadow:0 20px 30px #075b8870,inset 0 1px 1px #fff9;transform:rotateX(12deg) rotateY(-13deg);animation:loginCardFloat 5s ease-in-out infinite}
+.login-hero3d.compact .login-floating-card{height:112px}
+@keyframes loginCardFloat{0%,100%{transform:translateY(0) rotateX(12deg) rotateY(-13deg)}50%{transform:translateY(-9px) rotateX(7deg) rotateY(-7deg)}}
+.lfc-top,.lfc-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1px}.lfc-top span{font-size:10px;opacity:.8}.lfc-chip{width:29px;height:22px;margin:10px 0 8px;border-radius:6px;background:linear-gradient(135deg,#fff0a9,#bd9345);box-shadow:inset 0 0 0 1px #775a2b55}.lfc-number{font-size:11px;letter-spacing:2px;direction:ltr;text-align:left}.lfc-foot{margin-top:8px;font-size:8px;opacity:.9}.lfc-foot b{font-size:17px}
+.login-orbit{position:absolute;border:1px solid #159fc866;border-radius:50%;width:250px;height:110px;transform:rotate(-22deg);animation:orbitSpin 13s linear infinite}.orbit-b{width:205px;height:145px;transform:rotate(48deg);border-color:#7bd7f4}.loginlogo{position:absolute;bottom:5px;right:12%;z-index:3;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:white;font-size:24px;font-weight:1000;background:linear-gradient(145deg,#54d8f4,#075e91);border:2px solid #fff;box-shadow:0 9px 22px #075b8866}
+@keyframes orbitSpin{to{rotate:360deg}}
+.theme-palette{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.theme-swatch{width:38px;height:38px;border-radius:13px;border:3px solid white;box-shadow:0 4px 12px #075b8833;position:relative}.theme-swatch[aria-pressed=true]{outline:3px solid #087fb5;transform:translateY(-2px)}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -203,18 +260,18 @@ body.dark .guide{background:linear-gradient(100deg,#123d59,#0b2b40);color:#a8e6f
 <main>
 <section id="loginPage" class="page active">
   <div class="loginwrap"><div class="glass loginbox">
-    <div class="loginlogo">G</div><h2 style="margin:0">ورود به GURZIVAN PAY</h2>
+    <div class="login-hero3d"><div class="login-orbit orbit-a"></div><div class="login-orbit orbit-b"></div><div class="login-floating-card"><div class="lfc-top"><b>GURZIVAN</b><span>PAY</span></div><div class="lfc-chip"></div><div class="lfc-number">••••  ••••  ••••  2048</div><div class="lfc-foot"><span>SMART WALLET</span><b>G</b></div></div><div class="loginlogo">G</div></div><h2 style="margin:0">ورود به GURZIVAN PAY</h2>
     <p class="muted">ایمیل و رمز عبور حساب خود را وارد کنید.</p>
     <div class="field"><label>ایمیل</label><input id="loginEmail" type="email" placeholder="name@example.com"></div>
     <div class="field"><label>رمز عبور</label><div class="pw-wrap"><input id="loginPass" type="password" placeholder="رمز عبور"><button class="pw-eye" type="button" onclick="togglePw('loginPass')">👁</button></div></div>
-    <button class="btn wide" onclick="loginExistingUser()">ورود</button>
+    <div class="theme-choice"><small class="muted">رنگ برنامه</small><div class="theme-palette"><button class="theme-swatch" style="background:linear-gradient(135deg,#087fb5,#42c9ed)" aria-label="آبی اقیانوسی" onclick="gpSetPalette('ocean')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#159c82,#a4ead7)" aria-label="سبز زمردی" onclick="gpSetPalette('emerald')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#8056ca,#d8c5ff)" aria-label="بنفش لوکس" onclick="gpSetPalette('violet')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#e78a42,#ffe0ae)" aria-label="طلایی روشن" onclick="gpSetPalette('gold')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#d94e83,#ffd2e2)" aria-label="صورتی یاقوتی" onclick="gpSetPalette('ruby')"></button><button class="theme-swatch" style="background:linear-gradient(135deg,#334b6c,#aebfd8)" aria-label="سرمه‌ای" onclick="gpSetPalette('navy')"></button></div></div><button class="btn wide" onclick="loginExistingUser()">ورود</button>
     <button class="btn secondary wide" style="margin-top:9px" onclick="showPage('registerPage')">ساخت حساب جدید</button>
     <button class="btn secondary wide" style="margin-top:9px" onclick="showPage('aboutPage')">ℹ️ درباره برنامه</button>
   </div></div>
 </section>
 <section id="registerPage" class="page">
   <div class="loginwrap"><div class="glass loginbox">
-    <div class="loginlogo">G</div><h2 style="margin:0">ثبت‌نام</h2>
+    <div class="login-hero3d compact"><div class="login-floating-card"><div class="lfc-top"><b>GURZIVAN</b><span>PAY</span></div><div class="lfc-chip"></div><div class="lfc-number">SMART • SECURE • SIMPLE</div><div class="lfc-foot"><span>WELCOME</span><b>G</b></div></div><div class="loginlogo">G</div></div><h2 style="margin:0">ثبت‌نام</h2>
     <div class="field"><label>نام کامل</label><input id="regName" placeholder="نام شما"></div>
     <div class="field"><label>عکس پروفایل (اختیاری)</label><input id="regAvatar" type="file" accept="image/*" onchange="previewRegAvatar(this)"><img id="regAvatarPreview" class="imgpreview hide"></div>
     <div class="field"><label>ایمیل</label><input id="regEmail" type="email" placeholder="name@example.com"></div>
@@ -225,6 +282,12 @@ body.dark .guide{background:linear-gradient(100deg,#123d59,#0b2b40);color:#a8e6f
 </section>
 
 <section id="homePage" class="page">
+  <div class="gp-slider" id="gpHomeSlider" aria-label="تصاویر تبلیغاتی">
+    <div class="gp-slide active"><div class="gp-slide-fallback"><div><strong>GURZIVAN PAY</strong><span>پرداخت هوشمند، سریع و مطمئن</span></div></div></div>
+    <button class="gp-slide-arrow gp-slide-prev" type="button" onclick="gpSliderMove(-1)" aria-label="تصویر قبلی">‹</button>
+    <button class="gp-slide-arrow gp-slide-next" type="button" onclick="gpSliderMove(1)" aria-label="تصویر بعدی">›</button>
+    <div class="gp-slider-dots" id="gpSliderDots"></div>
+  </div>
   <div class="hero glass">
     <div class="row between">
       <div><h2 style="font-size:22px">خوش آمدید، <span id="welcomeName">کاربر</span> 👋</h2><p>به دروازه هوشمند GURZIVAN PAY خوش آمدید</p></div>
@@ -238,16 +301,16 @@ body.dark .guide{background:linear-gradient(100deg,#123d59,#0b2b40);color:#a8e6f
   <div class="grid">
     <button class="tile" onclick="openService('uc')"><span class="tile-icon" id="tileIcon_uc">🎮</span><b>خرید UC پابجی</b><small>بسته‌ها و سفارش</small></button>
     <button class="tile" onclick="openService('imo')"><span class="tile-icon" id="tileIcon_imo">💎</span><b>الماس ایمو</b><small>بسته‌های آماده</small></button>
-    <button class="tile" onclick="openService('creditAfghan')"><span class="tile-icon">🇦🇫</span><b>کریدیت افغانستان</b><small>۵ شبکه</small></button>
-    <button class="tile" onclick="openService('creditIran')"><span class="tile-icon">🇮🇷</span><b>کریدیت ایران</b><small>۴ شبکه</small></button>
-    <button class="tile" onclick="openService('netAfghan')"><span class="tile-icon">📶</span><b>بسته‌های افغانستان</b><small>۵ شبکه</small></button>
-    <button class="tile" onclick="openService('netIran')"><span class="tile-icon">🇮🇷</span><b>انترنت ایران</b><small>۴ شبکه</small></button>
-    <button class="tile" onclick="openService('crypto')"><span class="tile-icon">₿</span><b>ارز دیجیتال</b><small>خرید / فروش</small></button>
-    <button class="tile" onclick="openService('transfer')"><span class="tile-icon">🌍</span><b>حواله پول</b><small>ارسال و دریافت</small></button>
-    <button class="tile" onclick="openWallet()"><span class="tile-icon">💳</span><b>کیف پول من</b><small>موجودی و تراکنش</small></button>
-    <button class="tile" onclick="openCards()"><span class="tile-icon">🏦</span><b>کارت‌های بانکی</b><small>کارت‌های ادمین</small></button>
-    <button class="tile" onclick="openSupport()"><span class="tile-icon">🎧</span><b>پشتیبانی</b><small>واتساپ و تلگرام</small></button>
-    <button class="tile" onclick="openCalc()"><span class="tile-icon">🧮</span><b>ماشین حساب</b><small>محاسبه سریع</small></button>
+    <button class="tile" onclick="openService('creditAfghan')"><span class="tile-icon" id="tileIcon_creditAfghan">🇦🇫</span><b>کریدیت افغانستان</b><small>۵ شبکه</small></button>
+    <button class="tile" onclick="openService('creditIran')"><span class="tile-icon" id="tileIcon_creditIran">🇮🇷</span><b>کریدیت ایران</b><small>۳ شبکه</small></button>
+    <button class="tile" onclick="openService('netAfghan')"><span class="tile-icon" id="tileIcon_netAfghan">📶</span><b>بسته‌های افغانستان</b><small>۵ شبکه</small></button>
+    <button class="tile" onclick="openService('netIran')"><span class="tile-icon" id="tileIcon_netIran">🇮🇷</span><b>انترنت ایران</b><small>۳ شبکه</small></button>
+    <button class="tile" onclick="openService('crypto')"><span class="tile-icon" id="tileIcon_crypto">₿</span><b>ارز دیجیتال</b><small>خرید / فروش</small></button>
+    <button class="tile" onclick="openService('transfer')"><span class="tile-icon" id="tileIcon_transfer">🌍</span><b>حواله پول</b><small>ارسال و دریافت</small></button>
+    <button class="tile" onclick="openWallet()"><span class="tile-icon" id="tileIcon_wallet">💳</span><b>کیف پول من</b><small>موجودی و تراکنش</small></button>
+    <button class="tile" onclick="openCards()"><span class="tile-icon" id="tileIcon_cards">🏦</span><b>کارت‌های بانکی</b><small>کارت‌های ادمین</small></button>
+    <button class="tile" onclick="openSupport()"><span class="tile-icon" id="tileIcon_support">🎧</span><b>پشتیبانی</b><small>واتساپ و تلگرام</small></button>
+    <button class="tile" onclick="openCalc()"><span class="tile-icon" id="tileIcon_calc">🧮</span><b>ماشین حساب</b><small>محاسبه سریع</small></button>
   </div>
   <button class="recent-trigger" onclick="toggleRecent()">◷ آخرین فعالیت‌ها <small id="recentCount"></small> ⌄</button>
   <div class="glass" id="recentList"><p class="muted">هنوز تراکنشی ثبت نشده است.</p></div>
@@ -369,10 +432,10 @@ body.dark .guide{background:linear-gradient(100deg,#123d59,#0b2b40);color:#a8e6f
 </main>
 
 <nav id="bottomNav" class="hide">
-  <button class="active" onclick="showPage('homePage',this)"><span>⌂</span>خانه</button>
-  <button onclick="showPage('walletPage',this)"><span>▣</span>کیف پول</button>
-  <button onclick="showPage('cardsPage',this)"><span>▤</span>کارت‌ها</button>
-  <button onclick="showPage('supportPage',this)"><span>♧</span>پشتیبانی</button>
+  <button class="active" data-nav-key="home" onclick="showPage('homePage',this)"><span id="navIcon_home">⌂</span>خانه</button>
+  <button data-nav-key="wallet" onclick="showPage('walletPage',this)"><span id="navIcon_wallet">▣</span>کیف پول</button>
+  <button data-nav-key="cards" onclick="showPage('cardsPage',this)"><span id="navIcon_cards">▤</span>کارت‌ها</button>
+  <button data-nav-key="support" onclick="showPage('supportPage',this)"><span id="navIcon_support">♧</span>پشتیبانی</button>
 </nav>
 </div>
 
@@ -605,8 +668,7 @@ const gpIranNetworks=[
   {name:'همراه اول',key:'mci',color:'#00a2e8'},
   {name:'ایرانسل',key:'irancell',color:'#ffcc00'},
   {name:'رایتل',key:'rightel',color:'#8e44ad'},
-  {name:'مخابرات',key:'tci',color:'#00695c'}
-];
+  ];
 const gpNetworkFor=cat=>cat==='creditAfghan'||cat==='netAfghan'?gpAfghanNetworks:(cat==='creditIran'||cat==='netIran'?gpIranNetworks:null);
 
 function gpNetworkLogo(category,netName){
@@ -659,13 +721,38 @@ async function gpRefresh(){
   if(gpProfile.app_password){if(!gpMyCard)gpMyCard={};gpMyCard.app_password=gpProfile.app_password;}
   current.name=gpProfile?.full_name||current.name||'کاربر';current.phone=gpProfile?.phone||current.phone||'';current.balance=gpWallet;
   if(gpProfile?.is_admin)admin=true;
-  renderHome();renderWallet();renderProfile();refreshMenu();renderHomeTilesLogo();
+  renderHome();renderWallet();renderProfile();refreshMenu();renderHomeTilesLogo();gpRenderSlider();
 }
 function renderHomeTilesLogo(){
-  const uc=gpNetworkLogo('uc','UC'),imo=gpNetworkLogo('imo','ایمو');
-  if($('tileIcon_uc'))$('tileIcon_uc').innerHTML=uc.startsWith('<img')?uc:'🎮';
-  if($('tileIcon_imo'))$('tileIcon_imo').innerHTML=imo.startsWith('<img')?imo:'💎';
+  const map={uc:'UC',imo:'ایمو',creditAfghan:'کریدیت افغانستان',creditIran:'کریدیت ایران',netAfghan:'بسته‌های افغانستان',netIran:'انترنت ایران',crypto:'ارز دیجیتال',transfer:'حواله پول',wallet:'کیف پول',cards:'کارت بانکی',support:'پشتیبانی',calc:'ماشین حساب'};
+  Object.entries(map).forEach(([key,label])=>{
+    const el=$('tileIcon_'+key);if(!el)return;
+    const row=gpNetworks.find(n=>String(n.name||'')==='__service_'+key);
+    el.innerHTML=row?.logo_url?`<img src="${esc(row.logo_url)}" alt="${esc(label)}">`:({uc:'🎮',imo:'💎',creditAfghan:'🇦🇫',creditIran:'🇮🇷',netAfghan:'📶',netIran:'🇮🇷',crypto:'₿',transfer:'🌍',wallet:'💳',cards:'🏦',support:'🎧',calc:'🧮'}[key]);
+  });
+  ['home','wallet','cards','support'].forEach(key=>{const el=$('navIcon_'+key);if(!el)return;const row=gpNetworks.find(n=>String(n.name||'')==='__nav_'+key);if(row?.logo_url)el.innerHTML=`<img src="${esc(row.logo_url)}" alt="${key}">`;});
 }
+function gpBannerRows(){return gpNetworks.filter(n=>String(n.name||'').startsWith('__banner_')&&n.logo_url).sort((a,b)=>String(a.name).localeCompare(String(b.name)));}
+let gpSliderIndex=0,gpSliderTimer=null;
+function gpRenderSlider(){
+  const root=$('gpHomeSlider');if(!root)return;
+  const rows=gpBannerRows();
+  const slides=rows.length?rows.map((r,i)=>`<div class="gp-slide${i===gpSliderIndex?' active':''}"><img src="${esc(r.logo_url)}" alt="بنر تبلیغاتی ${i+1}" loading="${i===0?'eager':'lazy'}"></div>`).join(''):`<div class="gp-slide active"><div class="gp-slide-fallback"><div><strong>GURZIVAN PAY</strong><span>پرداخت هوشمند، سریع و مطمئن</span></div></div></div>`;
+  root.querySelectorAll('.gp-slide').forEach(x=>x.remove());
+  root.insertAdjacentHTML('afterbegin',slides);
+  gpSliderIndex=rows.length?Math.min(gpSliderIndex,rows.length-1):0;
+  const dots=$('gpSliderDots');if(dots)dots.innerHTML=rows.length>1?rows.map((r,i)=>`<button class="${i===gpSliderIndex?'active':''}" onclick="gpSliderGo(${i})" aria-label="نمایش تصویر ${i+1}"></button>`).join(''):'';
+  root.querySelectorAll('.gp-slide').forEach((x,i)=>x.classList.toggle('active',i===gpSliderIndex));
+  if(gpSliderTimer)clearInterval(gpSliderTimer);
+  if(rows.length>1)gpSliderTimer=setInterval(()=>gpSliderMove(1),4800);
+}
+function gpSliderGo(i){const rows=gpBannerRows();if(!rows.length)return;gpSliderIndex=(i+rows.length)%rows.length;gpRenderSlider();}
+function gpSliderMove(delta){const rows=gpBannerRows();if(rows.length<2)return;gpSliderGo(gpSliderIndex+delta);}
+(function gpSliderSwipeSetup(){
+  let sx=0;const attach=()=>{const el=$('gpHomeSlider');if(!el||el.dataset.swipeReady)return;el.dataset.swipeReady='1';el.addEventListener('touchstart',e=>{sx=e.changedTouches?.[0]?.clientX||0;},{passive:true});el.addEventListener('touchend',e=>{const ex=e.changedTouches?.[0]?.clientX||sx,dx=ex-sx;if(Math.abs(dx)>45)gpSliderMove(dx>0?-1:1);},{passive:true});};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});else attach();
+})();
+
 
 function renderHome(){
   if(!current)return;
@@ -682,6 +769,9 @@ function renderHome(){
 }
 function showMoreRecent(){recentLimit+=5;renderHome();}
 function toggleRecent(){const el=$('recentList');el?.classList.toggle('open');}
+const gpPalettes={ocean:['#087fb5','#35b9ef','#073b62','#e5f7ff'],emerald:['#159c82','#5bd2b4','#075a4c','#e4f8f1'],violet:['#8056ca','#b99aef','#39235f','#f1ebff'],gold:['#d78337','#f1b66e','#71401a','#fff2e4'],ruby:['#d94e83','#f18db2','#6d2442','#fff0f5'],navy:['#334b6c','#7894b8','#172b47','#edf2f8']};
+function gpSetPalette(name){const p=gpPalettes[name];if(!p)return;const r=document.documentElement;r.style.setProperty('--g',p[0]);r.style.setProperty('--g2',p[1]);r.style.setProperty('--dark',p[2]);r.style.setProperty('--mint',p[3]);localStorage.setItem('gp_palette',name);const labels={ocean:'آبی اقیانوسی',emerald:'سبز زمردی',violet:'بنفش لوکس',gold:'طلایی روشن',ruby:'صورتی یاقوتی',navy:'سرمه‌ای'};document.querySelectorAll('.theme-swatch').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-label')===labels[name]?'true':'false'));document.body.style.background=`radial-gradient(ellipse at 12% 8%,#ffffff,transparent 31%),radial-gradient(ellipse at 92% 22%,${p[1]}66,transparent 34%),linear-gradient(145deg,${p[3]},#ffffff 75%,${p[1]}55)`;toast('رنگ برنامه تغییر کرد');}
+try{const saved=localStorage.getItem('gp_palette');if(saved)gpSetPalette(saved);}catch(e){}
 function toggleTheme(){const dark=document.body.classList.toggle('dark');localStorage.setItem('gp_theme',dark?'dark':'light');const b=$('gpThemeButton');if(b)b.textContent=dark?'☀':'☾';}
 try{if(localStorage.getItem('gp_theme')==='dark'){document.body.classList.add('dark');setTimeout(()=>{const b=$('gpThemeButton');if(b)b.textContent='☀'},0)}}catch(e){}
 
@@ -697,7 +787,7 @@ function renderMyCard(targetId){
       <div class="number">${esc(formatted)}</div>
       <div class="holder">${esc(current?.name||'کاربر')}</div>
       <div class="bank">کارت شخصی شما</div>
-      <div class="card-balance">موجودی: <b>${gpMoneyBoth(gpWallet)}</b><br><button class="pill" onclick="event.stopPropagation();toggleCurrency()">⇄ تبدیل نمایش</button></div>
+      <div class="card-balance">موجودی: <b>${gpMoney(gpWallet,currency)}</b><br><button class="pill" onclick="event.stopPropagation();toggleCurrency()">⇄ ${currency==='AFN'?'نمایش تومان':'نمایش افغانی'}</button></div>
     </div>
     <div class="card3d-face card3d-back">
       <div style="text-align:center;font-size:11px;color:#d7f0ff;margin-top:8px">رمز اپلیکیشن (پشت کارت)</div>
@@ -792,7 +882,7 @@ function gpReceiptMarkup(kind,item){
     const target=String(item.target||'');let network='',pureTarget=target;
     const m=target.match(/^شبکه:\s*([^|]+)\|\s*گیرنده:\s*(.*)$/);
     if(m){network=m[1].trim();pureTarget=m[2].trim();}
-    rows=gpReceiptRow('نام کاربر',current?.name||gpProfile?.full_name||'کاربر')+gpReceiptRow('ایمیل کاربر',current?.email||'—')+gpReceiptRow('محصول خریداری‌شده',item.product_name)+gpReceiptRow('قیمت محصول',gpMoneyBoth(amount))+(network?gpReceiptRow('شبکه',network):'')+gpReceiptRow('آیدی / شماره گیرنده',pureTarget)+gpReceiptRow('کد پیگیری',tracking)+gpReceiptRow('تاریخ و ساعت',date);
+    rows=gpReceiptRow('نام کاربر',current?.name||gpProfile?.full_name||'کاربر')+gpReceiptRow('ایمیل کاربر',current?.email||'—')+gpReceiptRow('محصول خریداری‌شده',item.product_name)+gpReceiptRow('قیمت محصول',gpMoneyBoth(amount))+(network?gpReceiptRow('شبکه',network):'')+gpReceiptRow('شماره یا آیدی مقصد (برای ارسال بسته)',pureTarget)+gpReceiptRow('کد پیگیری',tracking)+gpReceiptRow('تاریخ و ساعت',date);
   }else if(kind==='ledger'){
     amount=Math.abs(Number(item.amount_afn||0));
     const debit=['purchase','admin_debit','debit'].includes(String(item.kind||'').toLowerCase());
@@ -833,18 +923,13 @@ async function gpReceiptBlob(){
 }
 async function gpSaveReceiptImage(){
   try{
-    toast('در حال ساخت تصویر HD رسید…');
     const blob=await gpReceiptBlob();
     const file=new File([blob],`GURZIVAN-Receipt-${Date.now()}.png`,{type:'image/png'});
     if(window.Android?.saveReceiptImage){
-      const r=new FileReader();
-      r.onloadend=()=>{try{window.Android.saveReceiptImage(String(r.result||'').split(',')[1],file.name);toast('رسید با موفقیت در گالری ذخیره شد');}catch(err){toast('ذخیره بومی ناموفق: '+err.message);}};
-      r.readAsDataURL(blob);return;
+      const r=new FileReader();r.onloadend=()=>{try{window.Android.saveReceiptImage(String(r.result||'').split(',')[1],file.name);toast('رسید در گالری ذخیره شد');}catch(err){toast('ذخیره در گالری ناموفق بود');}};r.readAsDataURL(blob);return;
     }
-    if(navigator.share&&navigator.canShare?.({files:[file]})){
-      try{await navigator.share({files:[file],title:'ذخیره رسید GURZIVAN PAY',text:'برای ذخیره در گالری، «ذخیره تصویر/گالری» را انتخاب کنید.'});toast('پنجره ذخیره باز شد؛ «ذخیره در تصاویر» را بزنید');return;}catch(e){if(e.name==='AbortError')return;}
-    }
-    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=file.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);toast('تصویر HD ذخیره شد؛ در گالری/فایل‌ها قابل مشاهده است');
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=file.name;a.setAttribute('download',file.name);a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    toast('فایل تصویر رسید ذخیره شد؛ اگر مرورگر اجازه دهد در تصاویر گوشی قرار می‌گیرد.');
   }catch(e){console.error(e);toast('ذخیره رسید ناموفق: '+(e.message||e));}
 }
 async function gpShareReceiptImage(){
@@ -965,10 +1050,13 @@ async function gpSubmitCredit(type){
   if(!Number.isFinite(amount)||amount<=0)return toast('مبلغ کریدیت را درست وارد کنید');
   const iran=type==='creditIran',unit=iran?'IRR':'AFN';
   const payload={country:iran?'ایران':'افغانستان',network,phone,amount,unit};
-  const ok=await showDialog('ثبت درخواست کریدیت',`درخواست ${fa(amount)} ${iran?'تومان':'افغانی'} برای ${network} و شماره ${phone} ثبت شود؟`,'📱','ارسال درخواست','انصراف',false);
+  const amountAfn=iran?amount/gpRate:amount;
+  if(!Number.isFinite(amountAfn)||amountAfn<=0)return toast('مبلغ قابل پرداخت معتبر نیست');
+  if(gpWallet+0.000001<amountAfn)return toast('موجودی کافی نیست؛ درخواست ثبت نشد.');
+  const ok=await showDialog('ثبت درخواست کریدیت',`درخواست ${fa(amount)} ${iran?'تومان':'افغانی'} برای ${network} ثبت شود؟ مبلغ ${gpMoneyBoth(amountAfn)} فوراً از کیف پول کسر می‌شود.`,'📱','ثبت و پرداخت','انصراف',false);
   if(!ok)return;
   try{
-    const {data,error}=await sb.rpc('gp_create_credit_request',{p_payload:payload});
+    const {data,error}=await sb.rpc('gp_create_request_with_payment',{p_type:'credit',p_payload:payload,p_amount_afn:amountAfn});
     if(error)throw error;
     closeModal();
     let requestId=(Array.isArray(data)?data[0]:data)?.request_id||(Array.isArray(data)?data[0]:data)?.id||((typeof data==='string')?data:null);
@@ -984,7 +1072,9 @@ async function gpSubmitCredit(type){
   }catch(e){console.error('credit request:',e);toast('ثبت درخواست ناموفق: '+(e.message||e));}
 }
 
+let gpBuyingNow=false;
 async function gpBuy(id){
+  if(gpBuyingNow)return toast('درخواست خرید در حال پردازش است');
   const x=gpProducts.find(p=>String(p.id)===String(id));if(!x||!gpIsActiveProduct(x))return toast('بسته فعال نیست');
   const target=$('gpOrderTarget')?.value.trim()||'',netEl=document.querySelector('#gpNetworkGrid .net-card.on'),network=netEl?netEl.dataset.net:'';
   if(target.length<3)return toast('آیدی یا شماره معتبر وارد کنید');
@@ -992,10 +1082,10 @@ async function gpBuy(id){
   const fullTarget=network?`شبکه: ${network} | گیرنده: ${target}`:target;
   const ok=await showDialog('تأیید خرید','آیا بسته «'+x.name+'» به قیمت '+gpMoneyBoth(x.price_afn)+' خریداری شود؟','🛒','تأیید و پرداخت','انصراف',false);
   if(!ok)return;
-  let result;
+  let result;gpBuyingNow=true;
   try{const {data,error}=await sb.rpc('gp_create_order',{p_product_id:x.id,p_target:fullTarget});if(error)throw error;result=Array.isArray(data)?data[0]:data||{};}
-  catch(e){console.error('gp_create_order:',e);toast('سفارش ثبت نشد: '+(e.message||e));return;}
-  closeModal();
+  catch(e){console.error('gp_create_order:',e);gpBuyingNow=false;const msg=String(e.message||e);toast(/insufficient|balance|موجودی/i.test(msg)?'موجودی کافی نیست؛ سفارش ثبت نشد.':'سفارش ثبت نشد: '+msg);return;}
+  gpBuyingNow=false;closeModal();
   gpNotifyOrder(result.order_id);
   try{await gpRefresh();}catch(e){toast('سفارش ثبت شد؛ صفحه را رفرش کنید');return;}
   renderHome();renderWallet();
@@ -1216,7 +1306,15 @@ async function adminRenderNetworks(){
     ...gpIranNetworks.map(n=>({name:n.name,country:'IR'})),
     {name:'UC',country:'پابجی'},{name:'ایمو',country:'الماس'}
   ];
-  box.innerHTML=`<h3>لوگوی شبکه‌ها و خدمات</h3><div class="notice">برای هر شبکه/خدمت عکس آپلود کنید؛ همان آیکن در صفحه خرید و کریدیت نمایش داده می‌شود.</div>
+  box.innerHTML=`<h3>لوگوی شبکه‌ها و خدمات</h3><div class="notice">لوگوهای شبکه‌ها، آیکن خدمات و بنرهای صفحه اصلی از این بخش آپلود و در حساب تمام کاربران نمایش داده می‌شوند. تصاویر در فضای ذخیره‌سازی آنلاین برنامه نگهداری می‌شوند.</div>
+    <h4>آیکن خدمات صفحه اصلی</h4>
+    ${[['uc','خرید UC پابجی'],['imo','الماس ایمو'],['creditAfghan','کریدیت افغانستان'],['creditIran','کریدیت ایران'],['netAfghan','بسته‌های افغانستان'],['netIran','انترنت ایران'],['crypto','ارز دیجیتال'],['transfer','حواله پول'],['wallet','کیف پول'],['cards','کارت‌های بانکی'],['support','پشتیبانی'],['calc','ماشین حساب']].map(([key,label])=>{const cur=nets.find(x=>x.name==='__service_'+key);return `<div class="listitem"><div class="row between"><b>${label}</b>${cur?.logo_url?`<img src="${esc(cur.logo_url)}" style="width:42px;height:42px;object-fit:contain;border-radius:10px;background:white">`:''}</div><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="gpUploadNetLogo('__service_${key}',this)"><small class="muted">آپلود یا جایگزینی آیکن</small></div>`;}).join('')}
+    <h4>آیکن‌های منوی پایین</h4><div class="notice">چهار آیکن خانه، کیف پول، کارت‌ها و پشتیبانی را جداگانه آپلود یا جایگزین کنید.</div>
+    ${[['home','خانه'],['wallet','کیف پول'],['cards','کارت‌ها'],['support','پشتیبانی']].map(([key,label])=>{const cur=nets.find(x=>x.name==='__nav_'+key);return `<div class="listitem"><div class="row between"><b>${label}</b>${cur?.logo_url?`<img src="${esc(cur.logo_url)}" style="width:42px;height:42px;object-fit:contain;border-radius:12px;background:white;padding:3px">`:''}</div><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="gpUploadNetLogo('__nav_${key}',this)"><small class="muted">آیکن نوار پایین</small></div>`;}).join('')}
+    <h4>اسلایدر تبلیغاتی صفحه اصلی</h4><div class="notice">چند تصویر اضافه کنید تا به‌صورت خودکار و متحرک جابه‌جا شوند. تصاویر کامل و بدون برش نمایش داده می‌شوند.</div>
+    <div class="listitem"><input type="file" accept="image/*" multiple onchange="gpUploadBanners(this)"><small class="muted">انتخاب یک یا چند تصویر تبلیغاتی</small></div>
+    ${nets.filter(x=>String(x.name||'').startsWith('__banner_')).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<div class="listitem row between"><img src="${esc(x.logo_url)}" style="width:120px;height:68px;object-fit:contain;border-radius:12px;background:#eaf8ff;padding:3px"><span class="muted">بنر صفحه اصلی</span><button class="btn small danger" onclick="gpDeleteAsset('${esc(x.name)}')">حذف</button></div>`).join('')||'<p class="muted">هنوز بنری آپلود نشده است.</p>'}
+    <h4>لوگوی شبکه‌ها</h4>
     ${allNets.map(n=>{
       const cur=nets.find(x=>String(x.name||'').trim()===n.name);
       return `<div class="listitem">
@@ -1249,6 +1347,28 @@ async function gpUploadNetLogo(name,input){
     await adminRenderNetworks();renderHomeTilesLogo();
   }catch(e){console.error('network logo upload:',e);toast('آپلود لوگو ناموفق: '+(e.message||e));}
   finally{input.value='';}
+}
+
+
+async function gpUploadBanners(input){
+  const files=[...(input.files||[])];if(!files.length)return;
+  try{
+    const arr=await gpLoadNetworks();let seq=arr.filter(x=>String(x.name||'').startsWith('__banner_')).length+1;
+    for(const f of files){
+      if(!f.type.startsWith('image/'))throw new Error('فقط فایل تصویری انتخاب کنید');
+      if(f.size>8*1024*1024)throw new Error('حجم هر بنر حداکثر ۸ مگابایت باشد');
+      const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const path=`home-banners/banner_${Date.now()}_${seq}.${ext}`;
+      const {error}=await sb.storage.from('gp_assets').upload(path,f,{cacheControl:'3600',upsert:false,contentType:f.type});if(error)throw error;
+      const {data}=sb.storage.from('gp_assets').getPublicUrl(path);
+      arr.push({name:'__banner_'+String(seq).padStart(3,'0'),logo_url:data.publicUrl});seq++;
+    }
+    await gpSaveNetworks(arr);gpNetworks=arr;gpRenderSlider();await adminRenderNetworks();toast('بنرها با موفقیت آپلود شدند');
+  }catch(e){console.error(e);toast('آپلود بنر ناموفق: '+(e.message||e));}finally{input.value='';}
+}
+async function gpDeleteAsset(name){
+  const ok=await showDialog('حذف تصویر','این تصویر از نمایش حذف شود؟','🗑','حذف','انصراف',true);if(!ok)return;
+  try{const arr=(await gpLoadNetworks()).filter(x=>x.name!==name);await gpSaveNetworks(arr);gpNetworks=arr;gpRenderSlider();renderHomeTilesLogo();await adminRenderNetworks();toast('تصویر حذف شد');}catch(e){toast('حذف ناموفق: '+(e.message||e));}
 }
 
 async function adminRenderPrices(){
